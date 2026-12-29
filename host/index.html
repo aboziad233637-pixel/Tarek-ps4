@@ -1135,8 +1135,125 @@ window.jailbreakSuccess = function () {
   }
 })();
 </script>
+<style>
+/* CLASSICO - RED BLACK GOLD */
+html, body {
+  background: #080808 !important;
+  color: #d8b45c !important;
+}
+body { overflow-x: hidden; }
+
+#homeCard, #homeInfo, #loader .postjb-card, #loaderInfo {
+  background: #151515 !important;
+  border: 2px solid #b38a32 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 0 25px rgba(190,20,35,.22) !important;
+}
+.home-title, #homeInfo .label, #loaderInfo .label {
+  color: #d8b45c !important;
+}
+.home-title .wk {
+  color: #e32636 !important;
+  -webkit-text-fill-color: #e32636 !important;
+}
+.home-div i { background: #b38a32 !important; }
+.home-lock rect { fill: #d8b45c !important; }
+
+#run, #status.pill-run, #statusMsg .pill-run, #successMsg {
+  background: #b51226 !important;
+  color: #fff !important;
+  border: 2px solid #d8b45c !important;
+  box-shadow: 0 0 15px rgba(181,18,38,.35);
+}
+#run:hover { background: #d21b32 !important; }
+#run:disabled { opacity: .7; }
+#sub { color: #d8b45c !important; }
+
+.hi-chip {
+  background: #202020 !important;
+  border-color: #8e1727 !important;
+}
+.hi-chip .k { color: #d8b45c !important; }
+.hi-chip b { color: #fff !important; }
+
+.settings { display: none !important; }
+.wrap { padding-right: 2rem !important; }
+.ver-pill {
+  right: 1rem !important;
+  background: #151515 !important;
+  color: #d8b45c !important;
+  border-color: #b51226 !important;
+}
+#footer {
+  right: 0 !important;
+  color: #d8b45c !important;
+}
+#footer a { color: #e32636 !important; }
+
+.rstep.active {
+  background: #7d1020 !important;
+  border-color: #d8b45c !important;
+  color: #fff !important;
+}
+.rstep.done {
+  border-color: #b38a32 !important;
+  color: #d8b45c !important;
+}
+#failMsg {
+  background: #300910 !important;
+  border-color: #b51226 !important;
+  color: #ffb4b4 !important;
+}
+
+@media (max-width:1100px) {
+  .wrap { padding: 1rem !important; }
+}
+</style>
+
+<script>
+(function () {
+  document.title = 'صالة الكلاسيكو | أبو زياد';
+
+  function classicoText() {
+    var titles = document.querySelectorAll('.home-title');
+    for (var i = 0; i < titles.length; i++) {
+      titles[i].innerHTML =
+        'صالة الكلاسيكو <span class="wk">أبو زياد</span>';
+    }
+
+    var run = document.getElementById('run');
+    if (run) {
+      run.textContent = run.className.indexOf('retry') >= 0
+        ? 'إعادة المحاولة'
+        : 'بدء التهكير';
+    }
+
+    var sub = document.getElementById('sub');
+    if (sub && !document.body.className.match(/running|done|fail/)) {
+      if (sub.textContent.indexOf('Auto Retry') >= 0) {
+        sub.textContent = 'اضغط لإعادة المحاولة';
+      } else if (
+        sub.textContent.indexOf('Cached') >= 0 ||
+        sub.textContent.indexOf('cache') >= 0 ||
+        sub.textContent.indexOf('Offline') >= 0
+      ) {
+        sub.textContent = 'الصالة جاهزة - اضغط لبدء التهكير';
+      } else {
+        sub.textContent = 'اضغط لبدء التهكير';
+      }
+    }
+
+    var footer = document.getElementById('footer');
+    if (footer) {
+      footer.textContent = 'صالة الكلاسيكو | أبو زياد';
+    }
+  }
+
+  classicoText();
+  setInterval(classicoText, 1000);
+})();
+</script>
 </body>
 </html>
-
 
 
